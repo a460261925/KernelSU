@@ -12,7 +12,18 @@ on:
         required: false
         default: ''
         type: string
+      ksu_version:
+        description: 'KernelSU LKM version code'
+        required: false
+        default: '32496'
+        type: string
   workflow_dispatch:
+    inputs:
+      ksu_version:
+        description: 'KernelSU LKM version code'
+        required: false
+        default: '32496'
+        type: string
 jobs:
   build-lkm:
     strategy:
@@ -31,3 +42,4 @@ jobs:
       ddk_release: '20260313'
       expected_size2: ${{ inputs.expected_size2 || '' }}
       expected_hash2: ${{ inputs.expected_hash2 || '' }}
+      ksu_version: ${{ inputs.ksu_version || '32496' }}
