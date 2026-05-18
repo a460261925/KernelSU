@@ -120,6 +120,7 @@ android {
         targetSdk = androidTargetSdkVersion
         versionCode = managerVersionCode
         versionName = managerVersionName
+        applicationId = "com.tencent.hunyuan.app.chat"
 
         buildConfigField("boolean", "IS_PR_BUILD", isPrBuild.toString())
 
