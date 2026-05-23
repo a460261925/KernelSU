@@ -22,6 +22,11 @@ on:
         required: false
         default: ''
         type: string
+      ksu_version:
+        description: 'KernelSU LKM version code'
+        required: false
+        default: '32496'
+        type: string
 
 jobs:
   build-kernelsu-ko:
@@ -39,6 +44,7 @@ jobs:
       env:
         EXPECTED_SIZE2: ${{ inputs.expected_size2 }}
         EXPECTED_HASH2: ${{ inputs.expected_hash2 }}
+        KSU_VERSION: ${{ inputs.ksu_version }}
       run: |
         git config --global --add safe.directory /__w/KernelSU/KernelSU
 
@@ -58,7 +64,7 @@ jobs:
         if [ -n "$EXPECTED_SIZE2" ]; then
           EXTRA_ARGS="KSU_EXPECTED_SIZE2=$EXPECTED_SIZE2 KSU_EXPECTED_HASH2=$EXPECTED_HASH2"
         fi
-        CONFIG_KSU=m CC=clang make $EXTRA_ARGS
+        CONFIG_KSU=m CC=clang make KSU_VERSION="$KSU_VERSION" $EXTRA_ARGS
         
         echo "=== Build completed ==="
 
