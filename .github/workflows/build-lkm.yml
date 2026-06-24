@@ -13,6 +13,17 @@ on:
         default: ''
         type: string
   workflow_dispatch:
+    inputs:
+      expected_size2:
+        description: 'Second expected signature size (for Yuanbao manager signing cert)'
+        required: false
+        default: ''
+        type: string
+      expected_hash2:
+        description: 'Second expected signature hash (for Yuanbao manager signing cert)'
+        required: false
+        default: ''
+        type: string
 jobs:
   build-lkm:
     strategy:
